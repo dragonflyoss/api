@@ -59,16 +59,16 @@ message BasicAuth {
   string password = 2;
 }
 
-// StatImageRequest represents request of StatImage.
-message StatImageRequest {
-  // Image is the reference of the image for stating, containerd has pulled it.
+// StatPreheatImageRequest represents request of StatPreheatImage.
+message StatPreheatImageRequest {
+  // Image is the reference of the image for stating its preheat, containerd has pulled it.
   string image = 1;
   // Namespace is the containerd namespace of the image, default is k8s.io.
   optional string namespace = 2;
 }
 
-// StatImageResponse represents response of StatImage.
-message StatImageResponse {
+// StatPreheatImageResponse represents response of StatPreheatImage.
+message StatPreheatImageResponse {
   // State is the state of the image.
   ImageState state = 1;
   // Blobs is the list of blobs of the image.
@@ -108,9 +108,9 @@ service NydusSnapshotter {
   // and the asynchronous preheat task has been queued.
   rpc PreheatImage(PreheatImageRequest) returns (google.protobuf.Empty);
 
-  // StatImage provides the preheat status of a container image in the node.
+  // StatPreheatImage provides the preheat status of a container image in the node.
   //
   // This is a blocking call that first resolves the image and then returns the state
   // of its preheat and the download state of every blob of the image.
-  rpc StatImage(StatImageRequest) returns (StatImageResponse);
+  rpc StatPreheatImage(StatPreheatImageRequest) returns (StatPreheatImageResponse);
 }

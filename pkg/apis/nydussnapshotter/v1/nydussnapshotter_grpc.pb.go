@@ -35,11 +35,11 @@ type NydusSnapshotterClient interface {
 	// A successful response (google.protobuf.Empty) confirms that the preparation is complete
 	// and the asynchronous preheat task has been queued.
 	PreheatImage(ctx context.Context, in *PreheatImageRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
-	// StatImage provides the preheat status of a container image in the node.
+	// StatPreheatImage provides the preheat status of a container image in the node.
 	//
 	// This is a blocking call that first resolves the image and then returns the state
 	// of its preheat and the download state of every blob of the image.
-	StatImage(ctx context.Context, in *StatImageRequest, opts ...grpc.CallOption) (*StatImageResponse, error)
+	StatPreheatImage(ctx context.Context, in *StatPreheatImageRequest, opts ...grpc.CallOption) (*StatPreheatImageResponse, error)
 }
 
 type nydusSnapshotterClient struct {
@@ -59,9 +59,9 @@ func (c *nydusSnapshotterClient) PreheatImage(ctx context.Context, in *PreheatIm
 	return out, nil
 }
 
-func (c *nydusSnapshotterClient) StatImage(ctx context.Context, in *StatImageRequest, opts ...grpc.CallOption) (*StatImageResponse, error) {
-	out := new(StatImageResponse)
-	err := c.cc.Invoke(ctx, "/nydussnapshotter.v1.NydusSnapshotter/StatImage", in, out, opts...)
+func (c *nydusSnapshotterClient) StatPreheatImage(ctx context.Context, in *StatPreheatImageRequest, opts ...grpc.CallOption) (*StatPreheatImageResponse, error) {
+	out := new(StatPreheatImageResponse)
+	err := c.cc.Invoke(ctx, "/nydussnapshotter.v1.NydusSnapshotter/StatPreheatImage", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -84,11 +84,11 @@ type NydusSnapshotterServer interface {
 	// A successful response (google.protobuf.Empty) confirms that the preparation is complete
 	// and the asynchronous preheat task has been queued.
 	PreheatImage(context.Context, *PreheatImageRequest) (*emptypb.Empty, error)
-	// StatImage provides the preheat status of a container image in the node.
+	// StatPreheatImage provides the preheat status of a container image in the node.
 	//
 	// This is a blocking call that first resolves the image and then returns the state
 	// of its preheat and the download state of every blob of the image.
-	StatImage(context.Context, *StatImageRequest) (*StatImageResponse, error)
+	StatPreheatImage(context.Context, *StatPreheatImageRequest) (*StatPreheatImageResponse, error)
 }
 
 // UnimplementedNydusSnapshotterServer should be embedded to have forward compatible implementations.
@@ -98,8 +98,8 @@ type UnimplementedNydusSnapshotterServer struct {
 func (UnimplementedNydusSnapshotterServer) PreheatImage(context.Context, *PreheatImageRequest) (*emptypb.Empty, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method PreheatImage not implemented")
 }
-func (UnimplementedNydusSnapshotterServer) StatImage(context.Context, *StatImageRequest) (*StatImageResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method StatImage not implemented")
+func (UnimplementedNydusSnapshotterServer) StatPreheatImage(context.Context, *StatPreheatImageRequest) (*StatPreheatImageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method StatPreheatImage not implemented")
 }
 
 // UnsafeNydusSnapshotterServer may be embedded to opt out of forward compatibility for this service.
@@ -131,20 +131,20 @@ func _NydusSnapshotter_PreheatImage_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
-func _NydusSnapshotter_StatImage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(StatImageRequest)
+func _NydusSnapshotter_StatPreheatImage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StatPreheatImageRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(NydusSnapshotterServer).StatImage(ctx, in)
+		return srv.(NydusSnapshotterServer).StatPreheatImage(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/nydussnapshotter.v1.NydusSnapshotter/StatImage",
+		FullMethod: "/nydussnapshotter.v1.NydusSnapshotter/StatPreheatImage",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(NydusSnapshotterServer).StatImage(ctx, req.(*StatImageRequest))
+		return srv.(NydusSnapshotterServer).StatPreheatImage(ctx, req.(*StatPreheatImageRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -161,8 +161,8 @@ var NydusSnapshotter_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _NydusSnapshotter_PreheatImage_Handler,
 		},
 		{
-			MethodName: "StatImage",
-			Handler:    _NydusSnapshotter_StatImage_Handler,
+			MethodName: "StatPreheatImage",
+			Handler:    _NydusSnapshotter_StatPreheatImage_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

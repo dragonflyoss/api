@@ -63,24 +63,24 @@ func (mr *MockNydusSnapshotterClientMockRecorder) PreheatImage(ctx, in any, opts
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "PreheatImage", reflect.TypeOf((*MockNydusSnapshotterClient)(nil).PreheatImage), varargs...)
 }
 
-// StatImage mocks base method.
-func (m *MockNydusSnapshotterClient) StatImage(ctx context.Context, in *nydussnapshotter.StatImageRequest, opts ...grpc.CallOption) (*nydussnapshotter.StatImageResponse, error) {
+// StatPreheatImage mocks base method.
+func (m *MockNydusSnapshotterClient) StatPreheatImage(ctx context.Context, in *nydussnapshotter.StatPreheatImageRequest, opts ...grpc.CallOption) (*nydussnapshotter.StatPreheatImageResponse, error) {
 	m.ctrl.T.Helper()
 	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
-	ret := m.ctrl.Call(m, "StatImage", varargs...)
-	ret0, _ := ret[0].(*nydussnapshotter.StatImageResponse)
+	ret := m.ctrl.Call(m, "StatPreheatImage", varargs...)
+	ret0, _ := ret[0].(*nydussnapshotter.StatPreheatImageResponse)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
-// StatImage indicates an expected call of StatImage.
-func (mr *MockNydusSnapshotterClientMockRecorder) StatImage(ctx, in any, opts ...any) *gomock.Call {
+// StatPreheatImage indicates an expected call of StatPreheatImage.
+func (mr *MockNydusSnapshotterClientMockRecorder) StatPreheatImage(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	varargs := append([]any{ctx, in}, opts...)
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "StatImage", reflect.TypeOf((*MockNydusSnapshotterClient)(nil).StatImage), varargs...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "StatPreheatImage", reflect.TypeOf((*MockNydusSnapshotterClient)(nil).StatPreheatImage), varargs...)
 }
 
 // MockNydusSnapshotterServer is a mock of NydusSnapshotterServer interface.
@@ -122,19 +122,19 @@ func (mr *MockNydusSnapshotterServerMockRecorder) PreheatImage(arg0, arg1 any) *
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "PreheatImage", reflect.TypeOf((*MockNydusSnapshotterServer)(nil).PreheatImage), arg0, arg1)
 }
 
-// StatImage mocks base method.
-func (m *MockNydusSnapshotterServer) StatImage(arg0 context.Context, arg1 *nydussnapshotter.StatImageRequest) (*nydussnapshotter.StatImageResponse, error) {
+// StatPreheatImage mocks base method.
+func (m *MockNydusSnapshotterServer) StatPreheatImage(arg0 context.Context, arg1 *nydussnapshotter.StatPreheatImageRequest) (*nydussnapshotter.StatPreheatImageResponse, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "StatImage", arg0, arg1)
-	ret0, _ := ret[0].(*nydussnapshotter.StatImageResponse)
+	ret := m.ctrl.Call(m, "StatPreheatImage", arg0, arg1)
+	ret0, _ := ret[0].(*nydussnapshotter.StatPreheatImageResponse)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
-// StatImage indicates an expected call of StatImage.
-func (mr *MockNydusSnapshotterServerMockRecorder) StatImage(arg0, arg1 any) *gomock.Call {
+// StatPreheatImage indicates an expected call of StatPreheatImage.
+func (mr *MockNydusSnapshotterServerMockRecorder) StatPreheatImage(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "StatImage", reflect.TypeOf((*MockNydusSnapshotterServer)(nil).StatImage), arg0, arg1)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "StatPreheatImage", reflect.TypeOf((*MockNydusSnapshotterServer)(nil).StatPreheatImage), arg0, arg1)
 }
 
 // MockUnsafeNydusSnapshotterServer is a mock of UnsafeNydusSnapshotterServer interface.
