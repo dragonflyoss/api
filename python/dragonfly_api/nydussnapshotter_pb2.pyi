@@ -42,7 +42,7 @@ class BasicAuth(_message.Message):
     password: str
     def __init__(self, username: _Optional[str] = ..., password: _Optional[str] = ...) -> None: ...
 
-class StatImageRequest(_message.Message):
+class StatPreheatImageRequest(_message.Message):
     __slots__ = ("image", "namespace")
     IMAGE_FIELD_NUMBER: _ClassVar[int]
     NAMESPACE_FIELD_NUMBER: _ClassVar[int]
@@ -50,7 +50,7 @@ class StatImageRequest(_message.Message):
     namespace: str
     def __init__(self, image: _Optional[str] = ..., namespace: _Optional[str] = ...) -> None: ...
 
-class StatImageResponse(_message.Message):
+class StatPreheatImageResponse(_message.Message):
     __slots__ = ("state", "blobs", "description", "created_at", "updated_at")
     STATE_FIELD_NUMBER: _ClassVar[int]
     BLOBS_FIELD_NUMBER: _ClassVar[int]

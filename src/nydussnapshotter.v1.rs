@@ -36,21 +36,21 @@ pub struct BasicAuth {
     #[prost(string, tag = "2")]
     pub password: ::prost::alloc::string::String,
 }
-/// StatImageRequest represents request of StatImage.
+/// StatPreheatImageRequest represents request of StatPreheatImage.
 #[derive(serde::Serialize, serde::Deserialize)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
-pub struct StatImageRequest {
-    /// Image is the reference of the image for stating, containerd has pulled it.
+pub struct StatPreheatImageRequest {
+    /// Image is the reference of the image for stating its preheat, containerd has pulled it.
     #[prost(string, tag = "1")]
     pub image: ::prost::alloc::string::String,
     /// Namespace is the containerd namespace of the image, default is k8s.io.
     #[prost(string, optional, tag = "2")]
     pub namespace: ::core::option::Option<::prost::alloc::string::String>,
 }
-/// StatImageResponse represents response of StatImage.
+/// StatPreheatImageResponse represents response of StatPreheatImage.
 #[derive(serde::Serialize, serde::Deserialize)]
 #[derive(Clone, PartialEq, ::prost::Message)]
-pub struct StatImageResponse {
+pub struct StatPreheatImageResponse {
     /// State is the state of the image.
     #[prost(enumeration = "ImageState", tag = "1")]
     pub state: i32,
@@ -251,15 +251,15 @@ pub mod nydus_snapshotter_client {
                 );
             self.inner.unary(req, path, codec).await
         }
-        /// StatImage provides the preheat status of a container image in the node.
+        /// StatPreheatImage provides the preheat status of a container image in the node.
         ///
         /// This is a blocking call that first resolves the image and then returns the state
         /// of its preheat and the download state of every blob of the image.
-        pub async fn stat_image(
+        pub async fn stat_preheat_image(
             &mut self,
-            request: impl tonic::IntoRequest<super::StatImageRequest>,
+            request: impl tonic::IntoRequest<super::StatPreheatImageRequest>,
         ) -> std::result::Result<
-            tonic::Response<super::StatImageResponse>,
+            tonic::Response<super::StatPreheatImageResponse>,
             tonic::Status,
         > {
             self.inner
@@ -272,12 +272,15 @@ pub mod nydus_snapshotter_client {
                 })?;
             let codec = tonic_prost::ProstCodec::default();
             let path = http::uri::PathAndQuery::from_static(
-                "/nydussnapshotter.v1.NydusSnapshotter/StatImage",
+                "/nydussnapshotter.v1.NydusSnapshotter/StatPreheatImage",
             );
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(
-                    GrpcMethod::new("nydussnapshotter.v1.NydusSnapshotter", "StatImage"),
+                    GrpcMethod::new(
+                        "nydussnapshotter.v1.NydusSnapshotter",
+                        "StatPreheatImage",
+                    ),
                 );
             self.inner.unary(req, path, codec).await
         }
@@ -311,15 +314,15 @@ pub mod nydus_snapshotter_server {
             &self,
             request: tonic::Request<super::PreheatImageRequest>,
         ) -> std::result::Result<tonic::Response<()>, tonic::Status>;
-        /// StatImage provides the preheat status of a container image in the node.
+        /// StatPreheatImage provides the preheat status of a container image in the node.
         ///
         /// This is a blocking call that first resolves the image and then returns the state
         /// of its preheat and the download state of every blob of the image.
-        async fn stat_image(
+        async fn stat_preheat_image(
             &self,
-            request: tonic::Request<super::StatImageRequest>,
+            request: tonic::Request<super::StatPreheatImageRequest>,
         ) -> std::result::Result<
-            tonic::Response<super::StatImageResponse>,
+            tonic::Response<super::StatPreheatImageResponse>,
             tonic::Status,
         >;
     }
@@ -446,25 +449,26 @@ pub mod nydus_snapshotter_server {
                     };
                     Box::pin(fut)
                 }
-                "/nydussnapshotter.v1.NydusSnapshotter/StatImage" => {
+                "/nydussnapshotter.v1.NydusSnapshotter/StatPreheatImage" => {
                     #[allow(non_camel_case_types)]
-                    struct StatImageSvc<T: NydusSnapshotter>(pub Arc<T>);
+                    struct StatPreheatImageSvc<T: NydusSnapshotter>(pub Arc<T>);
                     impl<
                         T: NydusSnapshotter,
-                    > tonic::server::UnaryService<super::StatImageRequest>
-                    for StatImageSvc<T> {
-                        type Response = super::StatImageResponse;
+                    > tonic::server::UnaryService<super::StatPreheatImageRequest>
+                    for StatPreheatImageSvc<T> {
+                        type Response = super::StatPreheatImageResponse;
                         type Future = BoxFuture<
                             tonic::Response<Self::Response>,
                             tonic::Status,
                         >;
                         fn call(
                             &mut self,
-                            request: tonic::Request<super::StatImageRequest>,
+                            request: tonic::Request<super::StatPreheatImageRequest>,
                         ) -> Self::Future {
                             let inner = Arc::clone(&self.0);
                             let fut = async move {
-                                <T as NydusSnapshotter>::stat_image(&inner, request).await
+                                <T as NydusSnapshotter>::stat_preheat_image(&inner, request)
+                                    .await
                             };
                             Box::pin(fut)
                         }
@@ -475,7 +479,7 @@ pub mod nydus_snapshotter_server {
                     let max_encoding_message_size = self.max_encoding_message_size;
                     let inner = self.inner.clone();
                     let fut = async move {
-                        let method = StatImageSvc(inner);
+                        let method = StatPreheatImageSvc(inner);
                         let codec = tonic_prost::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(

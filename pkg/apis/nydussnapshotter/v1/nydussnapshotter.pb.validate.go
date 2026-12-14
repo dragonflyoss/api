@@ -370,22 +370,22 @@ var _ interface {
 	ErrorName() string
 } = BasicAuthValidationError{}
 
-// Validate checks the field values on StatImageRequest with the rules defined
-// in the proto definition for this message. If any rules are violated, the
-// first error encountered is returned, or nil if there are no violations.
-func (m *StatImageRequest) Validate() error {
+// Validate checks the field values on StatPreheatImageRequest with the rules
+// defined in the proto definition for this message. If any rules are
+// violated, the first error encountered is returned, or nil if there are no violations.
+func (m *StatPreheatImageRequest) Validate() error {
 	return m.validate(false)
 }
 
-// ValidateAll checks the field values on StatImageRequest with the rules
-// defined in the proto definition for this message. If any rules are
+// ValidateAll checks the field values on StatPreheatImageRequest with the
+// rules defined in the proto definition for this message. If any rules are
 // violated, the result is a list of violation errors wrapped in
-// StatImageRequestMultiError, or nil if none found.
-func (m *StatImageRequest) ValidateAll() error {
+// StatPreheatImageRequestMultiError, or nil if none found.
+func (m *StatPreheatImageRequest) ValidateAll() error {
 	return m.validate(true)
 }
 
-func (m *StatImageRequest) validate(all bool) error {
+func (m *StatPreheatImageRequest) validate(all bool) error {
 	if m == nil {
 		return nil
 	}
@@ -393,7 +393,7 @@ func (m *StatImageRequest) validate(all bool) error {
 	var errors []error
 
 	if utf8.RuneCountInString(m.GetImage()) < 1 {
-		err := StatImageRequestValidationError{
+		err := StatPreheatImageRequestValidationError{
 			field:  "Image",
 			reason: "value length must be at least 1 runes",
 		}
@@ -408,7 +408,7 @@ func (m *StatImageRequest) validate(all bool) error {
 		if m.GetNamespace() != "" {
 
 			if utf8.RuneCountInString(m.GetNamespace()) < 1 {
-				err := StatImageRequestValidationError{
+				err := StatPreheatImageRequestValidationError{
 					field:  "Namespace",
 					reason: "value length must be at least 1 runes",
 				}
@@ -423,19 +423,19 @@ func (m *StatImageRequest) validate(all bool) error {
 	}
 
 	if len(errors) > 0 {
-		return StatImageRequestMultiError(errors)
+		return StatPreheatImageRequestMultiError(errors)
 	}
 
 	return nil
 }
 
-// StatImageRequestMultiError is an error wrapping multiple validation errors
-// returned by StatImageRequest.ValidateAll() if the designated constraints
-// aren't met.
-type StatImageRequestMultiError []error
+// StatPreheatImageRequestMultiError is an error wrapping multiple validation
+// errors returned by StatPreheatImageRequest.ValidateAll() if the designated
+// constraints aren't met.
+type StatPreheatImageRequestMultiError []error
 
 // Error returns a concatenation of all the error messages it wraps.
-func (m StatImageRequestMultiError) Error() string {
+func (m StatPreheatImageRequestMultiError) Error() string {
 	var msgs []string
 	for _, err := range m {
 		msgs = append(msgs, err.Error())
@@ -444,11 +444,11 @@ func (m StatImageRequestMultiError) Error() string {
 }
 
 // AllErrors returns a list of validation violation errors.
-func (m StatImageRequestMultiError) AllErrors() []error { return m }
+func (m StatPreheatImageRequestMultiError) AllErrors() []error { return m }
 
-// StatImageRequestValidationError is the validation error returned by
-// StatImageRequest.Validate if the designated constraints aren't met.
-type StatImageRequestValidationError struct {
+// StatPreheatImageRequestValidationError is the validation error returned by
+// StatPreheatImageRequest.Validate if the designated constraints aren't met.
+type StatPreheatImageRequestValidationError struct {
 	field  string
 	reason string
 	cause  error
@@ -456,22 +456,24 @@ type StatImageRequestValidationError struct {
 }
 
 // Field function returns field value.
-func (e StatImageRequestValidationError) Field() string { return e.field }
+func (e StatPreheatImageRequestValidationError) Field() string { return e.field }
 
 // Reason function returns reason value.
-func (e StatImageRequestValidationError) Reason() string { return e.reason }
+func (e StatPreheatImageRequestValidationError) Reason() string { return e.reason }
 
 // Cause function returns cause value.
-func (e StatImageRequestValidationError) Cause() error { return e.cause }
+func (e StatPreheatImageRequestValidationError) Cause() error { return e.cause }
 
 // Key function returns key value.
-func (e StatImageRequestValidationError) Key() bool { return e.key }
+func (e StatPreheatImageRequestValidationError) Key() bool { return e.key }
 
 // ErrorName returns error name.
-func (e StatImageRequestValidationError) ErrorName() string { return "StatImageRequestValidationError" }
+func (e StatPreheatImageRequestValidationError) ErrorName() string {
+	return "StatPreheatImageRequestValidationError"
+}
 
 // Error satisfies the builtin error interface
-func (e StatImageRequestValidationError) Error() string {
+func (e StatPreheatImageRequestValidationError) Error() string {
 	cause := ""
 	if e.cause != nil {
 		cause = fmt.Sprintf(" | caused by: %v", e.cause)
@@ -483,14 +485,14 @@ func (e StatImageRequestValidationError) Error() string {
 	}
 
 	return fmt.Sprintf(
-		"invalid %sStatImageRequest.%s: %s%s",
+		"invalid %sStatPreheatImageRequest.%s: %s%s",
 		key,
 		e.field,
 		e.reason,
 		cause)
 }
 
-var _ error = StatImageRequestValidationError{}
+var _ error = StatPreheatImageRequestValidationError{}
 
 var _ interface {
 	Field() string
@@ -498,24 +500,24 @@ var _ interface {
 	Key() bool
 	Cause() error
 	ErrorName() string
-} = StatImageRequestValidationError{}
+} = StatPreheatImageRequestValidationError{}
 
-// Validate checks the field values on StatImageResponse with the rules defined
-// in the proto definition for this message. If any rules are violated, the
-// first error encountered is returned, or nil if there are no violations.
-func (m *StatImageResponse) Validate() error {
+// Validate checks the field values on StatPreheatImageResponse with the rules
+// defined in the proto definition for this message. If any rules are
+// violated, the first error encountered is returned, or nil if there are no violations.
+func (m *StatPreheatImageResponse) Validate() error {
 	return m.validate(false)
 }
 
-// ValidateAll checks the field values on StatImageResponse with the rules
-// defined in the proto definition for this message. If any rules are
+// ValidateAll checks the field values on StatPreheatImageResponse with the
+// rules defined in the proto definition for this message. If any rules are
 // violated, the result is a list of violation errors wrapped in
-// StatImageResponseMultiError, or nil if none found.
-func (m *StatImageResponse) ValidateAll() error {
+// StatPreheatImageResponseMultiError, or nil if none found.
+func (m *StatPreheatImageResponse) ValidateAll() error {
 	return m.validate(true)
 }
 
-func (m *StatImageResponse) validate(all bool) error {
+func (m *StatPreheatImageResponse) validate(all bool) error {
 	if m == nil {
 		return nil
 	}
@@ -523,7 +525,7 @@ func (m *StatImageResponse) validate(all bool) error {
 	var errors []error
 
 	if _, ok := ImageState_name[int32(m.GetState())]; !ok {
-		err := StatImageResponseValidationError{
+		err := StatPreheatImageResponseValidationError{
 			field:  "State",
 			reason: "value must be one of the defined enum values",
 		}
@@ -540,7 +542,7 @@ func (m *StatImageResponse) validate(all bool) error {
 			switch v := interface{}(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
-					errors = append(errors, StatImageResponseValidationError{
+					errors = append(errors, StatPreheatImageResponseValidationError{
 						field:  fmt.Sprintf("Blobs[%v]", idx),
 						reason: "embedded message failed validation",
 						cause:  err,
@@ -548,7 +550,7 @@ func (m *StatImageResponse) validate(all bool) error {
 				}
 			case interface{ Validate() error }:
 				if err := v.Validate(); err != nil {
-					errors = append(errors, StatImageResponseValidationError{
+					errors = append(errors, StatPreheatImageResponseValidationError{
 						field:  fmt.Sprintf("Blobs[%v]", idx),
 						reason: "embedded message failed validation",
 						cause:  err,
@@ -557,7 +559,7 @@ func (m *StatImageResponse) validate(all bool) error {
 			}
 		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
-				return StatImageResponseValidationError{
+				return StatPreheatImageResponseValidationError{
 					field:  fmt.Sprintf("Blobs[%v]", idx),
 					reason: "embedded message failed validation",
 					cause:  err,
@@ -568,7 +570,7 @@ func (m *StatImageResponse) validate(all bool) error {
 	}
 
 	if m.GetCreatedAt() == nil {
-		err := StatImageResponseValidationError{
+		err := StatPreheatImageResponseValidationError{
 			field:  "CreatedAt",
 			reason: "value is required",
 		}
@@ -579,7 +581,7 @@ func (m *StatImageResponse) validate(all bool) error {
 	}
 
 	if m.GetUpdatedAt() == nil {
-		err := StatImageResponseValidationError{
+		err := StatPreheatImageResponseValidationError{
 			field:  "UpdatedAt",
 			reason: "value is required",
 		}
@@ -594,7 +596,7 @@ func (m *StatImageResponse) validate(all bool) error {
 		if m.GetDescription() != "" {
 
 			if utf8.RuneCountInString(m.GetDescription()) < 1 {
-				err := StatImageResponseValidationError{
+				err := StatPreheatImageResponseValidationError{
 					field:  "Description",
 					reason: "value length must be at least 1 runes",
 				}
@@ -609,19 +611,19 @@ func (m *StatImageResponse) validate(all bool) error {
 	}
 
 	if len(errors) > 0 {
-		return StatImageResponseMultiError(errors)
+		return StatPreheatImageResponseMultiError(errors)
 	}
 
 	return nil
 }
 
-// StatImageResponseMultiError is an error wrapping multiple validation errors
-// returned by StatImageResponse.ValidateAll() if the designated constraints
-// aren't met.
-type StatImageResponseMultiError []error
+// StatPreheatImageResponseMultiError is an error wrapping multiple validation
+// errors returned by StatPreheatImageResponse.ValidateAll() if the designated
+// constraints aren't met.
+type StatPreheatImageResponseMultiError []error
 
 // Error returns a concatenation of all the error messages it wraps.
-func (m StatImageResponseMultiError) Error() string {
+func (m StatPreheatImageResponseMultiError) Error() string {
 	var msgs []string
 	for _, err := range m {
 		msgs = append(msgs, err.Error())
@@ -630,11 +632,11 @@ func (m StatImageResponseMultiError) Error() string {
 }
 
 // AllErrors returns a list of validation violation errors.
-func (m StatImageResponseMultiError) AllErrors() []error { return m }
+func (m StatPreheatImageResponseMultiError) AllErrors() []error { return m }
 
-// StatImageResponseValidationError is the validation error returned by
-// StatImageResponse.Validate if the designated constraints aren't met.
-type StatImageResponseValidationError struct {
+// StatPreheatImageResponseValidationError is the validation error returned by
+// StatPreheatImageResponse.Validate if the designated constraints aren't met.
+type StatPreheatImageResponseValidationError struct {
 	field  string
 	reason string
 	cause  error
@@ -642,24 +644,24 @@ type StatImageResponseValidationError struct {
 }
 
 // Field function returns field value.
-func (e StatImageResponseValidationError) Field() string { return e.field }
+func (e StatPreheatImageResponseValidationError) Field() string { return e.field }
 
 // Reason function returns reason value.
-func (e StatImageResponseValidationError) Reason() string { return e.reason }
+func (e StatPreheatImageResponseValidationError) Reason() string { return e.reason }
 
 // Cause function returns cause value.
-func (e StatImageResponseValidationError) Cause() error { return e.cause }
+func (e StatPreheatImageResponseValidationError) Cause() error { return e.cause }
 
 // Key function returns key value.
-func (e StatImageResponseValidationError) Key() bool { return e.key }
+func (e StatPreheatImageResponseValidationError) Key() bool { return e.key }
 
 // ErrorName returns error name.
-func (e StatImageResponseValidationError) ErrorName() string {
-	return "StatImageResponseValidationError"
+func (e StatPreheatImageResponseValidationError) ErrorName() string {
+	return "StatPreheatImageResponseValidationError"
 }
 
 // Error satisfies the builtin error interface
-func (e StatImageResponseValidationError) Error() string {
+func (e StatPreheatImageResponseValidationError) Error() string {
 	cause := ""
 	if e.cause != nil {
 		cause = fmt.Sprintf(" | caused by: %v", e.cause)
@@ -671,14 +673,14 @@ func (e StatImageResponseValidationError) Error() string {
 	}
 
 	return fmt.Sprintf(
-		"invalid %sStatImageResponse.%s: %s%s",
+		"invalid %sStatPreheatImageResponse.%s: %s%s",
 		key,
 		e.field,
 		e.reason,
 		cause)
 }
 
-var _ error = StatImageResponseValidationError{}
+var _ error = StatPreheatImageResponseValidationError{}
 
 var _ interface {
 	Field() string
@@ -686,7 +688,7 @@ var _ interface {
 	Key() bool
 	Cause() error
 	ErrorName() string
-} = StatImageResponseValidationError{}
+} = StatPreheatImageResponseValidationError{}
 
 // Validate checks the field values on Blob with the rules defined in the proto
 // definition for this message. If any rules are violated, the first error

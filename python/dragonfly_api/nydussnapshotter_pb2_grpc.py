@@ -41,10 +41,10 @@ class NydusSnapshotterStub(object):
                 request_serializer=nydussnapshotter__pb2.PreheatImageRequest.SerializeToString,
                 response_deserializer=google_dot_protobuf_dot_empty__pb2.Empty.FromString,
                 _registered_method=True)
-        self.StatImage = channel.unary_unary(
-                '/nydussnapshotter.v1.NydusSnapshotter/StatImage',
-                request_serializer=nydussnapshotter__pb2.StatImageRequest.SerializeToString,
-                response_deserializer=nydussnapshotter__pb2.StatImageResponse.FromString,
+        self.StatPreheatImage = channel.unary_unary(
+                '/nydussnapshotter.v1.NydusSnapshotter/StatPreheatImage',
+                request_serializer=nydussnapshotter__pb2.StatPreheatImageRequest.SerializeToString,
+                response_deserializer=nydussnapshotter__pb2.StatPreheatImageResponse.FromString,
                 _registered_method=True)
 
 
@@ -69,8 +69,8 @@ class NydusSnapshotterServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
-    def StatImage(self, request, context):
-        """StatImage provides the preheat status of a container image in the node.
+    def StatPreheatImage(self, request, context):
+        """StatPreheatImage provides the preheat status of a container image in the node.
 
         This is a blocking call that first resolves the image and then returns the state
         of its preheat and the download state of every blob of the image.
@@ -87,10 +87,10 @@ def add_NydusSnapshotterServicer_to_server(servicer, server):
                     request_deserializer=nydussnapshotter__pb2.PreheatImageRequest.FromString,
                     response_serializer=google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
             ),
-            'StatImage': grpc.unary_unary_rpc_method_handler(
-                    servicer.StatImage,
-                    request_deserializer=nydussnapshotter__pb2.StatImageRequest.FromString,
-                    response_serializer=nydussnapshotter__pb2.StatImageResponse.SerializeToString,
+            'StatPreheatImage': grpc.unary_unary_rpc_method_handler(
+                    servicer.StatPreheatImage,
+                    request_deserializer=nydussnapshotter__pb2.StatPreheatImageRequest.FromString,
+                    response_serializer=nydussnapshotter__pb2.StatPreheatImageResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -132,7 +132,7 @@ class NydusSnapshotter(object):
             _registered_method=True)
 
     @staticmethod
-    def StatImage(request,
+    def StatPreheatImage(request,
             target,
             options=(),
             channel_credentials=None,
@@ -145,9 +145,9 @@ class NydusSnapshotter(object):
         return grpc.experimental.unary_unary(
             request,
             target,
-            '/nydussnapshotter.v1.NydusSnapshotter/StatImage',
-            nydussnapshotter__pb2.StatImageRequest.SerializeToString,
-            nydussnapshotter__pb2.StatImageResponse.FromString,
+            '/nydussnapshotter.v1.NydusSnapshotter/StatPreheatImage',
+            nydussnapshotter__pb2.StatPreheatImageRequest.SerializeToString,
+            nydussnapshotter__pb2.StatPreheatImageResponse.FromString,
             options,
             channel_credentials,
             insecure,
